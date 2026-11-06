@@ -7,7 +7,8 @@ from sklearn.linear_model import LinearRegression
 fichier = pd.read_csv("Video_Games.csv")
 
 # Nettoyage de la base des valeurs manquantes en les remplacants 
-fichier = fichier.fillna("Unknown")
+fichier = fichier.dropna()
+
 
 # parametre pris en charge 
 parametre  = fichier[
@@ -41,4 +42,26 @@ model.fit(parametre_train, cible_train)
 score = model.score(parametre_test, cible_test)
 
 print("R² =", score)
+
+nouveau_jeu = pd.DataFrame({
+    "Platform": ["WiiU"],
+    "Year_of_Release": [2011],
+    "Genre": ["Shooter"],
+    "Publisher": ["Ubisoft"],
+    "Developer": ["Game Freak"]
+})
+
+nouveau_jeu = pd.get_dummies(nouveau_jeu)
+
+nouveau_jeu = nouveau_jeu.reindex(
+    columns=parametre.columns,
+    fill_value=0
+)
+
+prediction = model.predict(nouveau_jeu)
+
+print("Ventes estimées :", prediction[0])
+
+
+
 
