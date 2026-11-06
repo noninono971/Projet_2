@@ -1,5 +1,6 @@
-
+import pandas as pd
 import customtkinter as ctk
+import joblib
 
 
 window = ctk.CTk()
@@ -42,3 +43,21 @@ Label_exit = ctk.CTkLabel(
 Label_exit.place(x=300, y=300)
 
 window.mainloop()
+
+modele_charge = joblib.load("model.joblib")
+
+test_prediction = modele_charge.predict(
+    pd.DataFrame([{
+        "Platform": "Wii",
+        "Year_of_Release": 2000,
+        "Genre": "Platform",
+        "Publisher": "Nintendo",
+        "Developer": "Game Freak"
+    }])
+)
+
+print(
+    "Ventes mondiales estimées :",
+    round(test_prediction[0], 3),
+    "millions"
+)
