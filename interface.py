@@ -5,6 +5,8 @@ import joblib
 
 class NoEntryError(Exception) :
     pass
+class IntError(Exception) :
+    pass
 
 modele_charge = joblib.load("model.joblib")
 
@@ -21,7 +23,13 @@ def prediction():
     else :
         nom_jeu = entry_nom.get()
         platform = entry_platform.get()
-        annee = int(entry_annee.get())
+        try : 
+            annee = int(entry_annee.get())
+        except ValueError :
+            label_resultat.configure(
+                 text=f"l'année doit etre un nombre entiers "
+            )
+            raise IntError("l'année doit etre un convertisable en int")
         genre = entry_genre.get()
         publisher = entry_publisher.get()
         developer = entry_developer.get()
@@ -61,13 +69,14 @@ entry_publisher.pack(pady=15)
 entry_developer = ctk.CTkEntry(window, placeholder_text="Developer")
 entry_developer.pack(pady=15)
 
-ctk.CTkButton(
+bouton_prediction = ctk.CTkButton(
     window,
     text="Prédire les ventes",
     command=prediction
-).pack(pady=20)
+)
+bouton_prediction.pack(pady=20)
 
-label_resultat = ctk.CTkLabel(window, text="")
+label_resultat = ctk.CTkLabel(window, text="",text_color="white", font=("arial", 16))
 label_resultat.pack()
 
 
