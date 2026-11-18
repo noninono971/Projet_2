@@ -48,7 +48,7 @@ def prediction():
     prediction = modele_charge.predict(donnees)[0]
 
     label_resultat.configure(
-        text=f"Le jeu '{nom_jeu}' devrait vendre environ {prediction:.2f} millions d'exemplaires."
+        text=f"Le jeu '{nom_jeu}' devrait vendre environ {prediction:.2f} millions de dollars (US)."
     )
 
 entry_nom = ctk.CTkEntry(window, placeholder_text="Nom du jeu")
