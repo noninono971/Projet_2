@@ -13,6 +13,8 @@ modele_charge = joblib.load("model.joblib")
 window = ctk.CTk()
 window.geometry("1000x700")
 
+historique_predictions = []
+
 def prediction():
     if (entry_nom.get().strip() == '') or (entry_platform.get().strip() == '') or  (entry_annee.get().strip() == '') or (entry_genre.get().strip() == '') or  (entry_publisher.get().strip() == '') or (entry_developer.get() == '') :
         label_resultat.configure(
@@ -33,8 +35,6 @@ def prediction():
         genre = entry_genre.get()
         publisher = entry_publisher.get()
         developer = entry_developer.get()
-
-
     
 
     donnees = pd.DataFrame([{
@@ -47,9 +47,50 @@ def prediction():
 
     prediction = modele_charge.predict(donnees)[0]
 
+    historique_predictions.append(
+            f"{nom_jeu} -> {prediction:.2f} millions d'exemplaires"
+        )
+
     label_resultat.configure(
-        text=f"Le jeu '{nom_jeu}' devrait vendre environ {prediction:.2f} millions d'exemplaire."
+        text=f"Le jeu '{nom_jeu}' devrait vendre environ {prediction:.2f} millions d'exemplaire.")
+
+def afficher_historique():
+    fenetre_historique = ctk.CTkToplevel(window)
+    fenetre_historique.title("Historique des prédictions")
+    fenetre_historique.geometry("700x400")
+
+    titre = ctk.CTkLabel(
+        fenetre_historique,
+        text="Historique des prédictions",
+        font=("Arial", 20, "bold")
     )
+    titre.pack(pady=10)
+
+    textbox = ctk.CTkTextbox(
+        fenetre_historique,
+        width=650,
+        height=300
+    )
+    textbox.pack(padx=10, pady=10, fill="both", expand=True)
+
+    if len(historique_predictions) == 0:
+        textbox.insert("0.0", "Aucune prédiction réalisée.")
+    else:
+        for prediction in historique_predictions:
+            textbox.insert("end", prediction + "\n")
+
+    textbox.configure(state="disabled")
+
+
+# Bouton Historique
+btn_historique = ctk.CTkButton(
+    window,
+    text="📜 Historique",
+    command=afficher_historique
+)
+btn_historique.pack(pady=10)
+
+
 
 entry_nom = ctk.CTkEntry(window, placeholder_text="Nom du jeu")
 entry_nom.pack(pady=15)
