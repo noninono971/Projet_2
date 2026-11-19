@@ -1,6 +1,10 @@
+from train import cible_test , score , predictions_test
+
 import pandas as pd
 import customtkinter as ctk
 import joblib
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 
 class NoEntryError(Exception) :
@@ -82,13 +86,44 @@ def afficher_historique():
     textbox.configure(state="disabled")
 
 
+def afficher_fiabilite():
+    fenetre = ctk.CTkToplevel(window)
+    fenetre.title("Analyse du modèle")
+    fenetre.geometry("800x600")
+
+    fig, ax = plt.subplots(figsize=(7,5))
+
+    ax.scatter(predictions_test, cible_test, alpha=0.6)
+
+    valeur_max = max(max(predictions_test), max(cible_test))
+    ax.plot([0, valeur_max],
+            [0, valeur_max],
+            color="red")
+
+    ax.set_xlabel("Valeurs réelles")
+    ax.set_ylabel("Valeurs prédites")
+    ax.set_title(f"R² = {score:.2f}")
+
+    canvas = FigureCanvasTkAgg(fig, fenetre)
+    canvas.draw()
+    canvas.get_tk_widget().pack(fill="both", expand=True)
+
+
 # Bouton Historique
 btn_historique = ctk.CTkButton(
     window,
-    text="📜 Historique",
+    text="Historique",
     command=afficher_historique
 )
 btn_historique.pack(pady=10)
+
+
+btn_graphique = ctk.CTkButton(
+    window,
+    text="Graphique",
+    command=afficher_fiabilite
+)
+btn_graphique.pack(pady=10)
 
 
 

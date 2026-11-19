@@ -203,4 +203,6 @@ test_prediction = modele_charge.predict(
     }])
 )
 
+predictions_test = pipeline.predict(parametre_test)
+
 print("Test chargement :", test_prediction[0])
