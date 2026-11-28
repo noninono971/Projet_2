@@ -7,10 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 
-class NoEntryError(Exception) :
-    pass
-class IntError(Exception) :
-    pass
+from logique import verifier_saisie, NoEntryError, IntError
 
 modele_charge = joblib.load("model.joblib")
 
@@ -20,26 +17,19 @@ window.geometry("1000x700")
 historique_predictions = []
 
 def prediction():
-    if (entry_nom.get().strip() == '') or (entry_platform.get().strip() == '') or  (entry_annee.get().strip() == '') or (entry_genre.get().strip() == '') or  (entry_publisher.get().strip() == '') or (entry_developer.get() == '') :
-        label_resultat.configure(
-                text=f"un ou plusieurs champ n'ont pas été remplie "
-            )
-        raise NoEntryError("Vous n'avez pas rentrez de donnée ")
-        
-    else :
-        nom_jeu = entry_nom.get()
-        platform = entry_platform.get()
-        try : 
-            annee = int(entry_annee.get())
-        except ValueError :
-            label_resultat.configure(
-                 text=f"l'année doit etre un nombre entiers "
-            )
-            raise IntError("l'année doit etre un convertisable en int")
-        genre = entry_genre.get()
-        publisher = entry_publisher.get()
-        developer = entry_developer.get()
-    
+    nom_jeu = entry_nom.get()
+    platform = entry_platform.get()
+    genre = entry_genre.get()
+    publisher = entry_publisher.get()
+    developer = entry_developer.get()
+
+    try:
+        annee = verifier_saisie(
+            nom_jeu, platform, entry_annee.get(), genre, publisher, developer
+        )
+    except (NoEntryError, IntError) as erreur:
+        label_resultat.configure(text=str(erreur))
+        return
 
     donnees = pd.DataFrame([{
         "Platform": platform,
