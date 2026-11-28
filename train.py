@@ -1,4 +1,5 @@
 import json
+from logique import creer_pipeline
 import joblib
 import pandas as pd
 
@@ -43,27 +44,7 @@ cible = fichier["Global_Sales"]
 # Prétraitement
 # ==========================
 
-preprocessor = ColumnTransformer(
-    transformers=[
-        (
-            "categorical",
-            OneHotEncoder(
-                handle_unknown="ignore"
-            ),
-            categorical_columns
-        )
-    ],
-    remainder="passthrough"
-)
-
-# ==========================
-# Pipeline
-# ==========================
-
-pipeline = Pipeline([
-    ("preprocessor", preprocessor),
-    ("model", LinearRegression())
-])
+pipeline = creer_pipeline()
 
 # ==========================
 # Séparation Train/Test
